@@ -985,38 +985,74 @@
             <!-- 问题4：健康状况 -->
             <div class="question-section" id="q4">
                 <h2 class="question-title">你的健康状况如何？（可多选）</h2>
-                <p style="color: #999; margin-bottom: 20px; font-size: 14px;">
-                    健康告知是投保的重要环节，请如实告知以下情况
+                <p style="color: rgba(255, 255, 255, 0.5); margin-bottom: 20px; font-size: 14px;">
+                    健康告知是投保的重要环节，请如实告知以下情况。如实告知有助于我们为您推荐最合适的产品。
                 </p>
 
                 <div class="checkbox-group" id="healthCheckboxes">
                     <label class="checkbox-option">
                         <input type="checkbox" value="健康">
-                        <span>✅ 身体健康，无任何异常</span>
+                        <span>✅ 身体健康，无任何异常（近3年无住院、无慢性病、无异常体检结果）</span>
                     </label>
+
+                    <h4 style="color: rgba(255, 255, 255, 0.7); margin: 20px 0 10px 0; font-size: 15px;">心血管系统：</h4>
                     <label class="checkbox-option">
                         <input type="checkbox" value="高血压">
-                        <span>有高血压病史</span>
-                    </label>
-                    <label class="checkbox-option">
-                        <input type="checkbox" value="糖尿病">
-                        <span>有糖尿病病史</span>
+                        <span>高血压（收缩压≥140mmHg 或舒张压≥90mmHg）</span>
                     </label>
                     <label class="checkbox-option">
                         <input type="checkbox" value="心脏病">
-                        <span>有心脏病或心血管疾病</span>
+                        <span>心脏病（冠心病、心肌梗塞、心律失常等）</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="脑血管">
+                        <span>脑血管疾病（脑梗、脑出血、TIA 等）</span>
+                    </label>
+
+                    <h4 style="color: rgba(255, 255, 255, 0.7); margin: 20px 0 10px 0; font-size: 15px;">代谢系统：</h4>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="糖尿病">
+                        <span>糖尿病（空腹血糖≥7.0mmol/L 或已确诊）</span>
                     </label>
                     <label class="checkbox-option">
                         <input type="checkbox" value="甲状腺">
-                        <span>有甲状腺结节或疾病</span>
+                        <span>甲状腺疾病（结节、甲亢、甲减等）</span>
                     </label>
                     <label class="checkbox-option">
+                        <input type="checkbox" value="高血脂">
+                        <span>高血脂症（总胆固醇≥6.2mmol/L）</span>
+                    </label>
+
+                    <h4 style="color: rgba(255, 255, 255, 0.7); margin: 20px 0 10px 0; font-size: 15px;">消化系统：</h4>
+                    <label class="checkbox-option">
                         <input type="checkbox" value="肝病">
-                        <span>有肝炎或肝功能异常</span>
+                        <span>肝脏疾病（肝炎、脂肪肝、肝硬化等）</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="胃病">
+                        <span>胃肠疾病（胃溃疡、肠炎、息肉等）</span>
+                    </label>
+
+                    <h4 style="color: rgba(255, 255, 255, 0.7); margin: 20px 0 10px 0; font-size: 15px;">其他情况：</h4>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="肾病">
+                        <span>肾脏疾病（肾炎、肾结石、肾功能异常等）</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="肺病">
+                        <span>肺部疾病（哮喘、慢阻肺、肺结节等）</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="肿瘤">
+                        <span>肿瘤或癌症病史（良性或恶性）</span>
                     </label>
                     <label class="checkbox-option">
                         <input type="checkbox" value="住院">
                         <span>近2年内有住院或手术史</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="体检异常">
+                        <span>近期体检有异常指标（需进一步检查）</span>
                     </label>
                 </div>
 
@@ -1124,6 +1160,9 @@
 
             <div class="detail-actions">
                 <button class="btn-select-detail" id="detailSelectBtn" onclick="selectFromDetail()">选择此产品</button>
+                <button class="btn-purchase-detail" id="detailPurchaseBtn" onclick="purchaseFromDetail()" style="flex: 1; padding: 16px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 16px; transition: all 0.3s;">
+                    🛒 立即购买
+                </button>
             </div>
         </div>
     </div>
@@ -1149,6 +1188,7 @@
                     name: '平安福重疾险',
                     price: 3000,
                     badge: '推荐',
+                    purchaseUrl: 'https://www.pingan.com',
                     features: {
                         '保额': '50万',
                         '保障期限': '终身',
@@ -1174,6 +1214,7 @@
                     name: '国寿福至尊版',
                     price: 3500,
                     badge: '高保额',
+                    purchaseUrl: 'https://www.e-chinalife.com',
                     features: {
                         '保额': '60万',
                         '保障期限': '终身',
@@ -1198,6 +1239,7 @@
                 {
                     name: '太平福禄倍佑',
                     price: 2500,
+                    purchaseUrl: 'https://www.cntaiping.com',
                     badge: '性价比',
                     features: {
                         '保额': '40万',
@@ -1225,6 +1267,7 @@
                 {
                     name: '平安e生保',
                     price: 800,
+                    purchaseUrl: 'https://www.pingan.com',
                     badge: '推荐',
                     features: {
                         '保额': '300万',
@@ -1250,6 +1293,7 @@
                 {
                     name: '好医保长期医疗',
                     price: 600,
+                    purchaseUrl: 'https://www.alipay.com',
                     badge: '性价比',
                     features: {
                         '保额': '400万',
@@ -1275,6 +1319,7 @@
                 {
                     name: '尊享e生2023',
                     price: 900,
+                    purchaseUrl: 'https://www.zhongan.com',
                     badge: '全面',
                     features: {
                         '保额': '600万',
@@ -1302,6 +1347,7 @@
                 {
                     name: '小蜜蜂2号',
                     price: 300,
+                    purchaseUrl: 'https://www.epicc.com.cn',
                     badge: '推荐',
                     features: {
                         '意外身故': '50万',
@@ -1327,6 +1373,7 @@
                 {
                     name: '大护甲3号',
                     price: 500,
+                    purchaseUrl: 'https://www.cpic.com.cn',
                     badge: '高保额',
                     features: {
                         '意外身故': '100万',
@@ -1352,6 +1399,7 @@
                 {
                     name: '众安个人综合意外险',
                     price: 200,
+                    purchaseUrl: 'https://www.zhongan.com',
                     badge: '性价比',
                     features: {
                         '意外身故': '30万',
@@ -1379,6 +1427,7 @@
                 {
                     name: '华贵大麦2023',
                     price: 1500,
+                    purchaseUrl: 'https://www.hglife.com.cn',
                     badge: '推荐',
                     features: {
                         '保额': '100万',
@@ -1404,6 +1453,7 @@
                 {
                     name: '阳光i保麦满分',
                     price: 1800,
+                    purchaseUrl: 'https://www.sinosig.com',
                     badge: '高保额',
                     features: {
                         '保额': '150万',
@@ -1429,6 +1479,7 @@
                 {
                     name: '瑞泰瑞和2023',
                     price: 1200,
+                    purchaseUrl: 'https://www.ruitailife.com',
                     badge: '性价比',
                     features: {
                         '保额': '80万',
@@ -1691,7 +1742,7 @@
             }
 
             // 否则，只返回健康要求宽松的产品
-            return products.filter(product => {
+            const filtered = products.filter(product => {
                 if (!product.healthRequirements) return true;
 
                 // 检查用户的健康状况是否在产品的健康要求中
@@ -1699,6 +1750,14 @@
                     product.healthRequirements.includes(condition)
                 );
             });
+
+            // 如果过滤后没有产品，返回至少一个产品（最宽松的）
+            if (filtered.length === 0 && products.length > 0) {
+                // 返回健康要求最宽松的产品（通常是最后一个）
+                return [products[products.length - 1]];
+            }
+
+            return filtered;
         }
 
         function createInsuranceCategory(rec) {
@@ -1759,6 +1818,11 @@
                             </button>
                             <button class="btn-detail" onclick="showProductDetail('${rec.category}', ${index})">
                                 查看详情
+                            </button>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="btn-purchase" onclick="window.open('${product.purchaseUrl || '#'}', '_blank')" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; transition: all 0.3s;">
+                                🛒 立即购买
                             </button>
                         </div>
                     </div>
@@ -1916,6 +1980,14 @@
             }
         }
 
+        function purchaseFromDetail() {
+            if (currentDetailProduct && currentDetailProduct.product.purchaseUrl) {
+                window.open(currentDetailProduct.product.purchaseUrl, '_blank');
+            } else {
+                alert('购买链接暂未配置，请联系客服咨询');
+            }
+        }
+
         // 点击模态框背景关闭
         document.getElementById('productDetailModal').addEventListener('click', function(e) {
             if (e.target === this) {
@@ -1964,4 +2036,4 @@
         });
     </script>
 </body>
-</html>
+</html><!-- Updated 2026年 2月 6日 星期五 15时21分55秒 CST -->
