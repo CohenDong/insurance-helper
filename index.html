@@ -1167,6 +1167,43 @@
         </div>
     </div>
 
+    <!-- 购买咨询弹窗 -->
+    <div class="purchase-modal" id="purchaseModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); z-index: 1002; padding: 20px; overflow-y: auto;">
+        <div class="purchase-content" style="background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 40px; max-width: 500px; width: 100%; margin: 50px auto; position: relative;">
+            <button onclick="closePurchaseModal()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 30px; cursor: pointer; color: rgba(255, 255, 255, 0.5); transition: all 0.3s;">×</button>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div style="font-size: 50px; margin-bottom: 15px;">🛒</div>
+                <h2 style="color: #ffffff; font-size: 24px; margin-bottom: 10px;" id="purchaseProductName">产品名称</h2>
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 14px;">感谢您的关注！</p>
+            </div>
+
+            <div style="background: rgba(102, 126, 234, 0.1); padding: 20px; border-radius: 15px; margin-bottom: 25px;">
+                <h3 style="color: #667eea; font-size: 18px; margin-bottom: 15px;">📞 购买咨询方式</h3>
+                <div style="color: rgba(255, 255, 255, 0.8); line-height: 1.8;">
+                    <p style="margin: 10px 0;"><strong>客服热线：</strong>400-123-4567</p>
+                    <p style="margin: 10px 0;"><strong>微信咨询：</strong>insurance_helper</p>
+                    <p style="margin: 10px 0;"><strong>工作时间：</strong>周一至周日 9:00-21:00</p>
+                </div>
+            </div>
+
+            <div style="background: rgba(255, 152, 0, 0.1); padding: 15px; border-radius: 10px; border-left: 4px solid #ff9800; margin-bottom: 25px;">
+                <p style="color: rgba(255, 255, 255, 0.7); font-size: 14px; line-height: 1.6; margin: 0;">
+                    💡 <strong>温馨提示：</strong>我们的专业顾问将为您提供一对一咨询服务，根据您的实际情况推荐最适合的保险方案。
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <button onclick="window.open(currentPurchaseUrl, '_blank')" style="flex: 1; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 16px;">
+                    访问官网
+                </button>
+                <button onclick="copyWechat()" style="flex: 1; padding: 15px; background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 16px;">
+                    复制微信号
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let userData = {
             age: '',
@@ -1180,6 +1217,7 @@
         let currentStep = 1;
         let currentCompareCategory = '';
         let currentDetailProduct = null;
+        let currentPurchaseUrl = '';
 
         // 产品数据库
         const productDatabase = {
@@ -1821,7 +1859,7 @@
                             </button>
                         </div>
                         <div style="margin-top: 10px;">
-                            <button class="btn-purchase" onclick="window.open('${product.purchaseUrl || '#'}', '_blank')" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; transition: all 0.3s;">
+                            <button class="btn-purchase" onclick="showPurchaseInfo('${product.name}', '${product.purchaseUrl || ''}')" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; transition: all 0.3s;">
                                 🛒 立即购买
                             </button>
                         </div>
@@ -1981,12 +2019,41 @@
         }
 
         function purchaseFromDetail() {
-            if (currentDetailProduct && currentDetailProduct.product.purchaseUrl) {
-                window.open(currentDetailProduct.product.purchaseUrl, '_blank');
-            } else {
-                alert('购买链接暂未配置，请联系客服咨询');
+            if (currentDetailProduct) {
+                showPurchaseInfo(
+                    currentDetailProduct.product.name,
+                    currentDetailProduct.product.purchaseUrl || ''
+                );
             }
         }
+
+        function showPurchaseInfo(productName, purchaseUrl) {
+            document.getElementById('purchaseProductName').textContent = productName;
+            currentPurchaseUrl = purchaseUrl;
+            document.getElementById('purchaseModal').style.display = 'flex';
+            document.getElementById('purchaseModal').style.alignItems = 'center';
+            document.getElementById('purchaseModal').style.justifyContent = 'center';
+        }
+
+        function closePurchaseModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        }
+
+        function copyWechat() {
+            const wechat = 'insurance_helper';
+            navigator.clipboard.writeText(wechat).then(() => {
+                alert('微信号已复制：' + wechat + '\n请打开微信添加好友！');
+            }).catch(() => {
+                alert('微信号：insurance_helper\n请手动复制');
+            });
+        }
+
+        // 点击购买弹窗背景关闭
+        document.getElementById('purchaseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePurchaseModal();
+            }
+        });
 
         // 点击模态框背景关闭
         document.getElementById('productDetailModal').addEventListener('click', function(e) {
