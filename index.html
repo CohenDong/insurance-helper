@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保险助手 - 找到适合你的保险</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #999;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .step:hover {
+            transform: scale(1.1);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .step.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.2);
+        }
+
+        .step.completed {
+            background: #4caf50;
+            color: white;
+        }
+
+        .step.completed:hover {
+            background: #45a049;
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .question-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .option-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .checkbox-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .checkbox-option.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .slider-container {
+            margin: 30px 0;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-top: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .result-header h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .result-summary {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .insurance-cards {
+            display: grid;
+            gap: 30px;
+        }
+
+        .insurance-category {
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .category-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .category-priority {
+            display: flex;
+            gap: 3px;
+        }
+
+        .compare-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .compare-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-card.selected {
+            border-color: #4caf50;
+            border-width: 3px;
+            background: #f0fff4;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-badge.recommended {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+        }
+
+        .product-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .product-price-unit {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .product-highlights {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-highlights h4 {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-highlights ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-highlights li {
+            padding: 6px 0;
+            color: #666;
+            font-size: 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .product-highlights li:before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .product-features {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .product-features li {
+            padding: 10px 0;
+            color: #666;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-label {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .feature-value {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-select {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-select.selected {
+            background: #999;
+        }
+
+        .btn-detail {
+            padding: 12px 20px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-detail:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .compare-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .compare-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compare-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .compare-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .compare-close {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .compare-close:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .compare-table th {
+            background: #f8f9ff;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .compare-table td {
+            color: #333;
+        }
+
+        .compare-table tr:hover {
+            background: #f8f9ff;
+        }
+
+        .product-detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .product-detail-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-detail-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .detail-title-section h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .detail-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .detail-close {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .detail-close:hover {
+            color: #333;
+            background: #f0f0f0;
+        }
+
+        .detail-section {
+            margin-bottom: 30px;
+        }
+
+        .detail-section h3 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-features {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .detail-feature-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-feature-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-feature-label {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .detail-feature-value {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .detail-highlights {
+            display: grid;
+            gap: 10px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: #f0fff4;
+            border-left: 4px solid #4caf50;
+            border-radius: 8px;
+        }
+
+        .highlight-icon {
+            color: #4caf50;
+            font-size: 20px;
+        }
+
+        .detail-notes {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .detail-notes h4 {
+            color: #ff9800;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .detail-notes ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-notes li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail-notes li:before {
+            content: "⚠️ ";
+            margin-right: 5px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-select-detail {
+            flex: 1;
+            padding: 16px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-select-detail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-content {
+                padding: 20px;
+            }
+
+            .compare-table {
+                font-size: 14px;
+            }
+
+            .compare-table th,
+            .compare-table td {
+                padding: 10px;
+            }
+
+            .product-detail-content {
+                padding: 25px;
+            }
+
+            .detail-header h2 {
+                font-size: 22px;
+            }
+
+            .detail-price {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .question-title {
+                font-size: 20px;
+            }
+
+            .result-summary {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ 保险助手</h1>
+            <p>让我用 3 分钟帮你找到适合的保险</p>
+        </div>
+
+        <div class="content">
+            <!-- 步骤指示器 -->
+            <div class="step-indicator">
+                <div class="step active" id="step1" onclick="goToStep(1)">1</div>
+                <div class="step" id="step2" onclick="goToStep(2)">2</div>
+                <div class="step" id="step3" onclick="goToStep(3)">3</div>
+                <div class="step" id="step4" onclick="goToStep(4)">4</div>
+                <div class="step" id="step5" onclick="goToStep(5)">5</div>
+            </div>
+
+            <!-- 问题1：基本信息 -->
+            <div class="question-section active" id="q1">
+                <h2 class="question-title">首先，告诉我一些基本信息</h2>
+
+                <div class="options">
+                    <div class="option" data-value="20-30">
+                        <div class="option-label">20-30岁</div>
+                        <div class="option-desc">年轻活力，保费最优惠</div>
+                    </div>
+                    <div class="option" data-value="31-40">
+                        <div class="option-label">31-40岁</div>
+                        <div class="option-desc">事业上升期，保障需求增加</div>
+                    </div>
+                    <div class="option" data-value="41-50">
+                        <div class="option-label">41-50岁</div>
+                        <div class="option-desc">家庭责任重，需要全面保障</div>
+                    </div>
+                    <div class="option" data-value="51-60">
+                        <div class="option-label">51-60岁</div>
+                        <div class="option-desc">临近退休，关注健康保障</div>
+                    </div>
+                    <div class="option" data-value="60+">
+                        <div class="option-label">60岁以上</div>
+                        <div class="option-desc">享受生活，防范风险</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="nextQuestion(1)" disabled id="next1">下一步</button>
+                </div>
+            </div>
+
+            <!-- 问题2：经济状况 -->
+            <div class="question-section" id="q2">
+                <h2 class="question-title">你的预算是多少？</h2>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>年度保险预算</span>
+                    </div>
+                    <input type="range" id="budgetSlider" min="1000" max="20000" step="500" value="5000">
+                    <div class="slider-value"><span id="budgetValue">5000</span> 元/年</div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevQuestion(2)">上一步</button>
+                    <button class="btn btn-primary" onclick="nextQuestion(2)">下一步</button>
+                </div>
+            </div>
+
+            <!-- 问题3：保障需求 -->
+            <div class="question-section" id="q3">
+                <h2 class="question-title">你最担心哪些风险？（可多选）</h2>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="重疾">
+                        <span>重大疾病 - 担心得大病没钱治疗</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="意外">
+                        <span>意外伤害 - 担心意外事故造成损失</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="医疗">
+                        <span>医疗费用 - 担心看病住院花费太高</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="家人">
+                        <span>家人生活 - 担心自己出事家人没保障</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="养老">
+                        <span>养老规划 - 担心退休后生活质量下降</span>
+                    </label>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevQuestion(3)">上一步</button>
+                    <button class="btn btn-primary" onclick="nextQuestion(3)" disabled id="next3">下一步</button>
+                </div>
+            </div>
+
+            <!-- 问题4：健康状况 -->
+            <div class="question-section" id="q4">
+                <h2 class="question-title">你的健康状况如何？（可多选）</h2>
+                <p style="color: #999; margin-bottom: 20px; font-size: 14px;">
+                    健康告知是投保的重要环节，请如实告知以下情况
+                </p>
+
+                <div class="checkbox-group" id="healthCheckboxes">
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="健康">
+                        <span>✅ 身体健康，无任何异常</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="高血压">
+                        <span>有高血压病史</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="糖尿病">
+                        <span>有糖尿病病史</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="心脏病">
+                        <span>有心脏病或心血管疾病</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="甲状腺">
+                        <span>有甲状腺结节或疾病</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="肝病">
+                        <span>有肝炎或肝功能异常</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" value="住院">
+                        <span>近2年内有住院或手术史</span>
+                    </label>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevQuestion(4)">上一步</button>
+                    <button class="btn btn-primary" onclick="nextQuestion(4)" disabled id="next4">下一步</button>
+                </div>
+            </div>
+
+            <!-- 问题5：现有保障 -->
+            <div class="question-section" id="q5">
+                <h2 class="question-title">你目前的保障情况</h2>
+
+                <div class="options">
+                    <div class="option" data-value="仅社保">
+                        <div class="option-label">只有社保/医保</div>
+                        <div class="option-desc">基础保障，需要补充商业保险</div>
+                    </div>
+                    <div class="option" data-value="有商保">
+                        <div class="option-label">已有部分商业保险</div>
+                        <div class="option-desc">可以优化现有保障方案</div>
+                    </div>
+                    <div class="option" data-value="无保障">
+                        <div class="option-label">暂无任何保障</div>
+                        <div class="option-desc">建议尽快建立保障体系</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="prevQuestion(5)">上一步</button>
+                    <button class="btn btn-primary" onclick="showResults()" disabled id="next5">查看推荐</button>
+                </div>
+            </div>
+
+            <!-- 推荐结果 -->
+            <div class="result-section" id="results">
+                <div class="result-header">
+                    <h2>根据你的情况，我们推荐以下保险组合</h2>
+                    <div class="result-summary">
+                        <div class="summary-item">
+                            <div class="summary-label">💰 年度预算</div>
+                            <div class="summary-value" id="resultBudget">-</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">🎯 保障重点</div>
+                            <div class="summary-value" id="resultFocus">-</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">👤 年龄段</div>
+                            <div class="summary-value" id="resultAge">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insurance-cards" id="insuranceCards">
+                    <!-- 动态生成保险卡片 -->
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="restart()">重新测评</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 对比模态框 -->
+    <div class="compare-modal" id="compareModal">
+        <div class="compare-content">
+            <div class="compare-header">
+                <h2>产品对比</h2>
+                <button class="compare-close" onclick="closeCompare()">×</button>
+            </div>
+            <div id="compareTableContainer"></div>
+        </div>
+    </div>
+
+    <!-- 产品详情模态框 -->
+    <div class="product-detail-modal" id="productDetailModal">
+        <div class="product-detail-content">
+            <div class="detail-header">
+                <div class="detail-title-section">
+                    <h2 id="detailProductName">产品名称</h2>
+                    <div class="detail-price"><span id="detailProductPrice">0</span> 元/年</div>
+                </div>
+                <button class="detail-close" onclick="closeProductDetail()">×</button>
+            </div>
+
+            <div class="detail-section">
+                <h3>📋 保障内容</h3>
+                <div class="detail-features" id="detailFeatures"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>✨ 产品亮点</h3>
+                <div class="detail-highlights" id="detailHighlights"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>📝 投保须知</h3>
+                <div class="detail-notes">
+                    <h4>注意事项</h4>
+                    <ul id="detailNotes"></ul>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn-select-detail" id="detailSelectBtn" onclick="selectFromDetail()">选择此产品</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userData = {
+            age: '',
+            budget: 5000,
+            concerns: [],
+            health: [],
+            current: '',
+            selectedProducts: {}
+        };
+
+        let currentStep = 1;
+        let currentCompareCategory = '';
+        let currentDetailProduct = null;
+
+        // 产品数据库
+        const productDatabase = {
+            '重疾': [
+                {
+                    name: '平安福重疾险',
+                    price: 3000,
+                    badge: '推荐',
+                    features: {
+                        '保额': '50万',
+                        '保障期限': '终身',
+                        '等待期': '90天',
+                        '重疾种类': '120种',
+                        '轻症赔付': '30%保额',
+                        '豁免功能': '有'
+                    },
+                    highlights: [
+                        '120种重疾+50种轻症，保障全面',
+                        '轻症可赔付3次，每次30%保额',
+                        '重疾确诊即赔，不限用途',
+                        '保费豁免，轻症后续保费不用交'
+                    ],
+                    notes: [
+                        '需如实告知健康状况',
+                        '等待期内出险不予赔付',
+                        '建议年轻时投保，保费更优惠'
+                    ],
+                    healthRequirements: ['健康']
+                },
+                {
+                    name: '国寿福至尊版',
+                    price: 3500,
+                    badge: '高保额',
+                    features: {
+                        '保额': '60万',
+                        '保障期限': '终身',
+                        '等待期': '180天',
+                        '重疾种类': '110种',
+                        '轻症赔付': '25%保额',
+                        '豁免功能': '有'
+                    },
+                    highlights: [
+                        '保额高达60万，保障更充足',
+                        '110种重疾全覆盖',
+                        '轻症可赔付2次',
+                        '大品牌，理赔服务好'
+                    ],
+                    notes: [
+                        '等待期较长，需180天',
+                        '健康告知较严格',
+                        '保费相对较高'
+                    ],
+                    healthRequirements: ['健康']
+                },
+                {
+                    name: '太平福禄倍佑',
+                    price: 2500,
+                    badge: '性价比',
+                    features: {
+                        '保额': '40万',
+                        '保障期限': '终身',
+                        '等待期': '90天',
+                        '重疾种类': '100种',
+                        '轻症赔付': '20%保额',
+                        '豁免功能': '有'
+                    },
+                    highlights: [
+                        '性价比高，保费实惠',
+                        '100种重疾保障',
+                        '等待期短，仅90天',
+                        '适合预算有限的家庭'
+                    ],
+                    notes: [
+                        '保额相对较低',
+                        '轻症赔付比例较低',
+                        '适合作为基础保障'
+                    ],
+                    healthRequirements: ['健康', '甲状腺']
+                }
+            ],
+            '医疗': [
+                {
+                    name: '平安e生保',
+                    price: 800,
+                    badge: '推荐',
+                    features: {
+                        '保额': '300万',
+                        '免赔额': '1万',
+                        '续保': '保证续保20年',
+                        '特殊门诊': '含',
+                        '质子重离子': '100%报销',
+                        '外购药': '含'
+                    },
+                    highlights: [
+                        '保证续保20年，稳定可靠',
+                        '300万保额，足够应对大病',
+                        '质子重离子100%报销',
+                        '外购药也能报销'
+                    ],
+                    notes: [
+                        '有1万元免赔额',
+                        '需在指定医院就诊',
+                        '续保需审核健康状况'
+                    ],
+                    healthRequirements: ['健康', '高血压', '甲状腺']
+                },
+                {
+                    name: '好医保长期医疗',
+                    price: 600,
+                    badge: '性价比',
+                    features: {
+                        '保额': '400万',
+                        '免赔额': '6年共享1万',
+                        '续保': '保证续保20年',
+                        '特殊门诊': '含',
+                        '质子重离子': '100%报销',
+                        '外购药': '含'
+                    },
+                    highlights: [
+                        '6年共享1万免赔额，更容易达到',
+                        '400万保额，保障充足',
+                        '价格实惠，性价比高',
+                        '支付宝平台，理赔便捷'
+                    ],
+                    notes: [
+                        '需通过支付宝投保',
+                        '理赔需上传资料',
+                        '部分地区医院受限'
+                    ],
+                    healthRequirements: ['健康', '高血压', '甲状腺', '住院']
+                },
+                {
+                    name: '尊享e生2023',
+                    price: 900,
+                    badge: '全面',
+                    features: {
+                        '保额': '600万',
+                        '免赔额': '1万',
+                        '续保': '保证续保20年',
+                        '特殊门诊': '含',
+                        '质子重离子': '100%报销',
+                        '外购药': '含'
+                    },
+                    highlights: [
+                        '600万超高保额',
+                        '保障范围最全面',
+                        '增值服务丰富',
+                        '就医绿通、专家会诊'
+                    ],
+                    notes: [
+                        '保费相对较高',
+                        '健康告知较严格',
+                        '适合追求全面保障的人群'
+                    ],
+                    healthRequirements: ['健康']
+                }
+            ],
+            '意外': [
+                {
+                    name: '小蜜蜂2号',
+                    price: 300,
+                    badge: '推荐',
+                    features: {
+                        '意外身故': '50万',
+                        '意外伤残': '50万',
+                        '意外医疗': '5万',
+                        '住院津贴': '150元/天',
+                        '猝死保障': '50万',
+                        '交通意外': '额外赔付'
+                    },
+                    highlights: [
+                        '保障全面，价格实惠',
+                        '含猝死保障，适合上班族',
+                        '意外医疗0免赔',
+                        '交通意外额外赔付'
+                    ],
+                    notes: [
+                        '仅保障意外事故',
+                        '疾病身故不赔',
+                        '需在指定医院就诊'
+                    ],
+                    healthRequirements: ['健康', '高血压', '糖尿病', '甲状腺', '肝病', '住院']
+                },
+                {
+                    name: '大护甲3号',
+                    price: 500,
+                    badge: '高保额',
+                    features: {
+                        '意外身故': '100万',
+                        '意外伤残': '100万',
+                        '意外医疗': '10万',
+                        '住院津贴': '200元/天',
+                        '猝死保障': '50万',
+                        '交通意外': '额外赔付'
+                    },
+                    highlights: [
+                        '100万高保额',
+                        '意外医疗保额高',
+                        '住院津贴200元/天',
+                        '适合高风险职业'
+                    ],
+                    notes: [
+                        '部分高危职业不承保',
+                        '需如实告知职业类别',
+                        '保费随职业类别调整'
+                    ],
+                    healthRequirements: ['健康', '高血压', '糖尿病', '甲状腺', '肝病', '住院']
+                },
+                {
+                    name: '众安个人综合意外险',
+                    price: 200,
+                    badge: '性价比',
+                    features: {
+                        '意外身故': '30万',
+                        '意外伤残': '30万',
+                        '意外医疗': '3万',
+                        '住院津贴': '100元/天',
+                        '猝死保障': '30万',
+                        '交通意外': '额外赔付'
+                    },
+                    highlights: [
+                        '价格超低，仅200元/年',
+                        '基础保障齐全',
+                        '线上投保，快速便捷',
+                        '适合预算有限人群'
+                    ],
+                    notes: [
+                        '保额相对较低',
+                        '意外医疗有免赔额',
+                        '适合作为补充保障'
+                    ],
+                    healthRequirements: ['健康', '高血压', '糖尿病', '心脏病', '甲状腺', '肝病', '住院']
+                }
+            ],
+            '家人': [
+                {
+                    name: '华贵大麦2023',
+                    price: 1500,
+                    badge: '推荐',
+                    features: {
+                        '保额': '100万',
+                        '保障期限': '30年',
+                        '等待期': '90天',
+                        '身故赔付': '100%保额',
+                        '全残赔付': '100%保额',
+                        '豁免功能': '无'
+                    },
+                    highlights: [
+                        '定期寿险性价比之王',
+                        '100万保额保障家人',
+                        '健康告知宽松',
+                        '等待期短，仅90天'
+                    ],
+                    notes: [
+                        '仅保障身故和全残',
+                        '保障期限30年',
+                        '适合有家庭责任的人群'
+                    ],
+                    healthRequirements: ['健康', '高血压', '甲状腺']
+                },
+                {
+                    name: '阳光i保麦满分',
+                    price: 1800,
+                    badge: '高保额',
+                    features: {
+                        '保额': '150万',
+                        '保障期限': '30年',
+                        '等待期': '90天',
+                        '身故赔付': '100%保额',
+                        '全残赔付': '100%保额',
+                        '豁免功能': '有'
+                    },
+                    highlights: [
+                        '150万高保额',
+                        '含保费豁免功能',
+                        '大品牌，理赔快',
+                        '适合家庭支柱'
+                    ],
+                    notes: [
+                        '保费相对较高',
+                        '健康告知较严格',
+                        '需如实告知职业'
+                    ],
+                    healthRequirements: ['健康']
+                },
+                {
+                    name: '瑞泰瑞和2023',
+                    price: 1200,
+                    badge: '性价比',
+                    features: {
+                        '保额': '80万',
+                        '保障期限': '30年',
+                        '等待期': '90天',
+                        '身故赔付': '100%保额',
+                        '全残赔付': '100%保额',
+                        '豁免功能': '无'
+                    },
+                    highlights: [
+                        '价格实惠，性价比高',
+                        '80万保额足够覆盖负债',
+                        '健康告知宽松',
+                        '适合预算有限家庭'
+                    ],
+                    notes: [
+                        '保额相对较低',
+                        '无保费豁免功能',
+                        '适合作为基础保障'
+                    ],
+                    healthRequirements: ['健康', '高血压', '甲状腺', '住院']
+                }
+            ]
+        };
+
+        // 跳转到指定步骤
+        function goToStep(step) {
+            // 隐藏所有问题和结果
+            document.querySelectorAll('.question-section').forEach(q => q.classList.remove('active'));
+            document.getElementById('results').classList.remove('active');
+
+            // 显示目标步骤
+            document.getElementById('q' + step).classList.add('active');
+            currentStep = step;
+
+            // 更新步骤指示器
+            updateStepIndicator(step);
+        }
+
+        function updateStepIndicator(currentStep) {
+            document.querySelectorAll('.step').forEach((stepEl, index) => {
+                const stepNum = index + 1;
+                stepEl.classList.remove('active', 'completed');
+
+                if (stepNum < currentStep) {
+                    stepEl.classList.add('completed');
+                } else if (stepNum === currentStep) {
+                    stepEl.classList.add('active');
+                }
+            });
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 选项点击事件
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.parentElement;
+                    parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+
+                    const questionId = this.closest('.question-section').id;
+                    const nextBtn = document.getElementById('next' + questionId.slice(1));
+                    if (nextBtn) nextBtn.disabled = false;
+                });
+            });
+
+            // 风险关注点复选框事件
+            document.querySelectorAll('#q3 .checkbox-option input').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const parent = this.closest('.checkbox-option');
+                    if (this.checked) {
+                        parent.classList.add('selected');
+                    } else {
+                        parent.classList.remove('selected');
+                    }
+
+                    const anyChecked = document.querySelectorAll('#q3 .checkbox-option input:checked').length > 0;
+                    document.getElementById('next3').disabled = !anyChecked;
+                });
+            });
+
+            // 健康状况复选框事件
+            document.querySelectorAll('#healthCheckboxes .checkbox-option input').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const parent = this.closest('.checkbox-option');
+                    if (this.checked) {
+                        parent.classList.add('selected');
+                    } else {
+                        parent.classList.remove('selected');
+                    }
+
+                    const anyChecked = document.querySelectorAll('#healthCheckboxes .checkbox-option input:checked').length > 0;
+                    document.getElementById('next4').disabled = !anyChecked;
+                });
+            });
+
+            // 预算滑块
+            const budgetSlider = document.getElementById('budgetSlider');
+            const budgetValue = document.getElementById('budgetValue');
+            budgetSlider.addEventListener('input', function() {
+                budgetValue.textContent = this.value;
+                userData.budget = parseInt(this.value);
+            });
+        });
+
+        function nextQuestion(current) {
+            // 保存当前问题的答案
+            if (current === 1) {
+                const selected = document.querySelector('#q1 .option.selected');
+                if (selected) userData.age = selected.dataset.value;
+            } else if (current === 3) {
+                userData.concerns = Array.from(document.querySelectorAll('#q3 input:checked')).map(cb => cb.value);
+            } else if (current === 4) {
+                userData.health = Array.from(document.querySelectorAll('#healthCheckboxes input:checked')).map(cb => cb.value);
+            }
+
+            // 切换到下一步
+            currentStep = current + 1;
+            goToStep(currentStep);
+        }
+
+        function prevQuestion(current) {
+            currentStep = current - 1;
+            goToStep(currentStep);
+        }
+
+        function showResults() {
+            // 保存最后一个问题的答案
+            const selected = document.querySelector('#q5 .option.selected');
+            if (selected) userData.current = selected.dataset.value;
+
+            // 隐藏问题，显示结果
+            document.querySelectorAll('.question-section').forEach(q => q.classList.remove('active'));
+            document.getElementById('results').classList.add('active');
+
+            // 更新步骤指示器 - 全部标记为完成
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+                step.classList.add('completed');
+            });
+
+            // 生成推荐结果
+            generateRecommendations();
+        }
+
+        function generateRecommendations() {
+            // 更新摘要信息
+            document.getElementById('resultBudget').textContent = userData.budget + '元/年';
+            document.getElementById('resultFocus').textContent = userData.concerns.slice(0, 3).join(' + ');
+            document.getElementById('resultAge').textContent = userData.age;
+
+            // 生成保险分类卡片
+            const cards = document.getElementById('insuranceCards');
+            cards.innerHTML = '';
+
+            // 根据用户选择生成推荐
+            const recommendations = getRecommendations();
+
+            recommendations.forEach(rec => {
+                const category = createInsuranceCategory(rec);
+                cards.appendChild(category);
+            });
+        }
+
+        function getRecommendations() {
+            const recs = [];
+            const concernMap = {
+                '重疾': '重疾',
+                '医疗': '医疗',
+                '意外': '意外',
+                '家人': '家人'
+            };
+
+            // 根据用户关注点生成推荐
+            userData.concerns.forEach(concern => {
+                if (concernMap[concern] && productDatabase[concernMap[concern]]) {
+                    const priorityMap = {
+                        '重疾': 5,
+                        '医疗': 4,
+                        '意外': 4,
+                        '家人': 3
+                    };
+
+                    const reasonsMap = {
+                        '重疾': [
+                            userData.age === '20-30' ? '年轻投保，保费最优惠' : '及时投保，保障健康',
+                            '一次性赔付，不影响其他治疗',
+                            '覆盖100多种重大疾病'
+                        ],
+                        '医疗': [
+                            '补充社保不足，报销比例高',
+                            '覆盖自费药品和进口药',
+                            '住院费用全额报销'
+                        ],
+                        '意外': [
+                            '保费低廉，保障全面',
+                            '涵盖意外伤害和意外医疗',
+                            '适合各年龄段'
+                        ],
+                        '家人': [
+                            '保障家人生活质量',
+                            '覆盖房贷车贷等负债',
+                            '体现家庭责任'
+                        ]
+                    };
+
+                    const typeMap = {
+                        '重疾': '🏥 重疾险',
+                        '医疗': '💊 医疗险',
+                        '意外': '🚑 意外险',
+                        '家人': '👨‍👩‍👧 寿险'
+                    };
+
+                    // 根据健康状况过滤产品
+                    const filteredProducts = filterProductsByHealth(productDatabase[concernMap[concern]]);
+
+                    if (filteredProducts.length > 0) {
+                        recs.push({
+                            type: typeMap[concernMap[concern]],
+                            category: concernMap[concern],
+                            priority: priorityMap[concernMap[concern]],
+                            reasons: reasonsMap[concernMap[concern]],
+                            products: filteredProducts
+                        });
+                    }
+                }
+            });
+
+            // 如果没有选择任何关注点，给出基础推荐
+            if (recs.length === 0) {
+                recs.push({
+                    type: '🏥 重疾险',
+                    category: '重疾',
+                    priority: 5,
+                    reasons: ['基础保障，人人必备', '保费随年龄增长', '越早投保越划算'],
+                    products: filterProductsByHealth(productDatabase['重疾'])
+                });
+                recs.push({
+                    type: '💊 医疗险',
+                    category: '医疗',
+                    priority: 4,
+                    reasons: ['补充社保不足', '住院费用报销', '保费亲民'],
+                    products: filterProductsByHealth(productDatabase['医疗'])
+                });
+            }
+
+            return recs;
+        }
+
+        // 根据健康状况过滤产品
+        function filterProductsByHealth(products) {
+            if (!userData.health || userData.health.length === 0) {
+                return products;
+            }
+
+            // 如果选择了"健康"，返回所有产品
+            if (userData.health.includes('健康')) {
+                return products;
+            }
+
+            // 否则，只返回健康要求宽松的产品
+            return products.filter(product => {
+                if (!product.healthRequirements) return true;
+
+                // 检查用户的健康状况是否在产品的健康要求中
+                return userData.health.every(condition =>
+                    product.healthRequirements.includes(condition)
+                );
+            });
+        }
+
+        function createInsuranceCategory(rec) {
+            const category = document.createElement('div');
+            category.className = 'insurance-category';
+
+            const stars = '⭐'.repeat(rec.priority);
+            const reasons = rec.reasons.map(r => `<li>${r}</li>`).join('');
+
+            let productsHTML = '';
+            rec.products.forEach((product, index) => {
+                // 产品亮点（取前3个）
+                const highlightsHTML = product.highlights.slice(0, 3)
+                    .map(h => `<li>${h}</li>`)
+                    .join('');
+
+                // 主要特性（取前4个）
+                const mainFeatures = Object.entries(product.features).slice(0, 4);
+                const featuresHTML = mainFeatures
+                    .map(([key, value]) => `
+                        <li>
+                            <span class="feature-label">${key}</span>
+                            <span class="feature-value">${value}</span>
+                        </li>
+                    `).join('');
+
+                const badgeClass = product.badge === '推荐' ? 'recommended' : '';
+                const isSelected = userData.selectedProducts[rec.category] === product.name;
+
+                productsHTML += `
+                    <div class="product-card ${isSelected ? 'selected' : ''}" id="product-${rec.category}-${index}">
+                        <div class="product-badge ${badgeClass}">${product.badge}</div>
+
+                        <div class="product-header">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-price">
+                                ${product.price}
+                                <span class="product-price-unit">元/年</span>
+                            </div>
+                        </div>
+
+                        <div class="product-highlights">
+                            <h4>💡 产品亮点</h4>
+                            <ul>${highlightsHTML}</ul>
+                        </div>
+
+                        <div class="product-features-section">
+                            <h4 style="font-size: 14px; color: #667eea; margin-bottom: 10px; font-weight: 600;">📋 主要保障</h4>
+                            <ul class="product-features">
+                                ${featuresHTML}
+                            </ul>
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="btn-select ${isSelected ? 'selected' : ''}"
+                                    onclick="selectProduct('${rec.category}', '${product.name}', ${index})">
+                                ${isSelected ? '✓ 已选择' : '选择此产品'}
+                            </button>
+                            <button class="btn-detail" onclick="showProductDetail('${rec.category}', ${index})">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            category.innerHTML = `
+                <div class="category-header">
+                    <div>
+                        <div class="category-title">${rec.type}</div>
+                        <div class="category-priority">${stars}</div>
+                    </div>
+                    ${rec.products.length > 1 ? `
+                        <button class="compare-btn" onclick="showCompare('${rec.category}')">
+                            📊 对比这${rec.products.length}款产品
+                        </button>
+                    ` : ''}
+                </div>
+                <div class="card-why" style="background: #f8f9ff; padding: 15px; border-radius: 10px; margin-bottom: 25px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">为什么需要？</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        ${reasons}
+                    </ul>
+                </div>
+                <div class="products-grid">
+                    ${productsHTML}
+                </div>
+            `;
+
+            return category;
+        }
+
+        function selectProduct(category, productName, index) {
+            // 保存选择
+            userData.selectedProducts[category] = productName;
+
+            // 更新UI
+            const categoryCards = document.querySelectorAll(`[id^="product-${category}-"]`);
+            categoryCards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('selected');
+                    card.querySelector('.btn-select').textContent = '已选择';
+                    card.querySelector('.btn-select').classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                    card.querySelector('.btn-select').textContent = '选择此产品';
+                    card.querySelector('.btn-select').classList.remove('selected');
+                }
+            });
+        }
+
+        function showCompare(category) {
+            currentCompareCategory = category;
+            const products = productDatabase[category];
+
+            if (!products) return;
+
+            // 获取所有特性
+            const allFeatures = new Set();
+            products.forEach(product => {
+                Object.keys(product.features).forEach(key => allFeatures.add(key));
+            });
+
+            // 生成对比表格
+            let tableHTML = '<table class="compare-table"><thead><tr><th>对比项</th>';
+            products.forEach(product => {
+                tableHTML += `<th>${product.name}</th>`;
+            });
+            tableHTML += '</tr></thead><tbody>';
+
+            // 价格行
+            tableHTML += '<tr><td><strong>年度保费</strong></td>';
+            products.forEach(product => {
+                tableHTML += `<td><strong style="color: #667eea;">${product.price}元</strong></td>`;
+            });
+            tableHTML += '</tr>';
+
+            // 特性行
+            allFeatures.forEach(feature => {
+                tableHTML += `<tr><td>${feature}</td>`;
+                products.forEach(product => {
+                    tableHTML += `<td>${product.features[feature] || '-'}</td>`;
+                });
+                tableHTML += '</tr>';
+            });
+
+            tableHTML += '</tbody></table>';
+
+            document.getElementById('compareTableContainer').innerHTML = tableHTML;
+            document.getElementById('compareModal').classList.add('active');
+        }
+
+        function closeCompare() {
+            document.getElementById('compareModal').classList.remove('active');
+        }
+
+        function showProductDetail(category, index) {
+            const product = productDatabase[category][index];
+            if (!product) return;
+
+            currentDetailProduct = { category, index, product };
+
+            // 填充产品信息
+            document.getElementById('detailProductName').textContent = product.name;
+            document.getElementById('detailProductPrice').textContent = product.price;
+
+            // 填充保障内容
+            const featuresHTML = Object.entries(product.features)
+                .map(([key, value]) => `
+                    <div class="detail-feature-item">
+                        <span class="detail-feature-label">${key}</span>
+                        <span class="detail-feature-value">${value}</span>
+                    </div>
+                `).join('');
+            document.getElementById('detailFeatures').innerHTML = featuresHTML;
+
+            // 填充产品亮点
+            const highlightsHTML = product.highlights
+                .map(highlight => `
+                    <div class="highlight-item">
+                        <span class="highlight-icon">✨</span>
+                        <span>${highlight}</span>
+                    </div>
+                `).join('');
+            document.getElementById('detailHighlights').innerHTML = highlightsHTML;
+
+            // 填充注意事项
+            const notesHTML = product.notes
+                .map(note => `<li>${note}</li>`)
+                .join('');
+            document.getElementById('detailNotes').innerHTML = notesHTML;
+
+            // 更新选择按钮状态
+            const isSelected = userData.selectedProducts[category] === product.name;
+            const selectBtn = document.getElementById('detailSelectBtn');
+            selectBtn.textContent = isSelected ? '已选择' : '选择此产品';
+            selectBtn.style.background = isSelected ? '#999' : 'linear-gradient(135deg, #4caf50 0%, #45a049 100%)';
+
+            // 显示模态框
+            document.getElementById('productDetailModal').classList.add('active');
+        }
+
+        function closeProductDetail() {
+            document.getElementById('productDetailModal').classList.remove('active');
+        }
+
+        function selectFromDetail() {
+            if (currentDetailProduct) {
+                selectProduct(
+                    currentDetailProduct.category,
+                    currentDetailProduct.product.name,
+                    currentDetailProduct.index
+                );
+                closeProductDetail();
+            }
+        }
+
+        // 点击模态框背景关闭
+        document.getElementById('productDetailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProductDetail();
+            }
+        });
+
+        function restart() {
+            // 重置数据
+            userData = {
+                age: '',
+                budget: 5000,
+                concerns: [],
+                health: [],
+                current: '',
+                selectedProducts: {}
+            };
+
+            currentStep = 1;
+
+            // 跳转到第一步
+            goToStep(1);
+
+            // 清除选择
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.checkbox-option input').forEach(cb => {
+                cb.checked = false;
+                cb.closest('.checkbox-option').classList.remove('selected');
+            });
+
+            // 重置按钮
+            document.querySelectorAll('.btn-primary').forEach(btn => {
+                if (btn.id && btn.id.startsWith('next')) btn.disabled = true;
+            });
+
+            // 重置滑块
+            document.getElementById('budgetSlider').value = 5000;
+            document.getElementById('budgetValue').textContent = '5000';
+        }
+
+        // 点击模态框背景关闭
+        document.getElementById('compareModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCompare();
+            }
+        });
+    </script>
+</body>
+</html>
